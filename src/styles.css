@@ -28,18 +28,12 @@
   --radius-control-lg: 16px;
   --radius-card: 24px;
   --radius-card-sm: 18px;
-  --radius-window: 20px;
 
   --shadow-glow: 0 28px 70px -26px rgb(140 70 25 / 0.22), 0 8px 22px -14px rgb(140 70 25 / 0.1);
 
   --animate-aurora-a: aurora-a 18s ease-in-out infinite alternate;
   --animate-aurora-b: aurora-b 22s ease-in-out infinite alternate;
   --animate-aurora-c: aurora-c 26s ease-in-out infinite alternate;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-dash: dash 2.4s linear infinite;
-  --animate-cursor-a: cursor-a 9s ease-in-out infinite;
-  --animate-cursor-b: cursor-b 11s ease-in-out infinite;
 
   @keyframes aurora-a {
     from { transform: translate3d(-10%, -6%, 0) scale(1); }
@@ -52,27 +46,6 @@
   @keyframes aurora-c {
     from { transform: translate3d(0, 10%, 0) scale(0.9); }
     to { transform: translate3d(6%, -10%, 0) scale(1.2); }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  @keyframes dash {
-    to { stroke-dashoffset: -24; }
-  }
-  @keyframes cursor-a {
-    0%, 100% { transform: translate(0, 0); }
-    30% { transform: translate(90px, 30px); }
-    60% { transform: translate(40px, 80px); }
-  }
-  @keyframes cursor-b {
-    0%, 100% { transform: translate(0, 0); }
-    35% { transform: translate(-70px, 50px); }
-    70% { transform: translate(-20px, -30px); }
   }
 }
 
@@ -101,7 +74,6 @@
   --focus-ring: rgb(194 65 12 / 0.75);
   --selection-bg: rgb(255 122 69 / 0.28);
   --selection-fg: #2b1a12;
-  --block-lightness: 30%;
   --logo-from: #f0661f;
   --logo-to: #d98a04;
   --noise-opacity: 0.03;
@@ -141,7 +113,6 @@ html[data-theme='dark'] {
   --focus-ring: rgb(255 122 69 / 0.7);
   --selection-bg: rgb(255 122 69 / 0.35);
   --selection-fg: #ffffff;
-  --block-lightness: 74%;
   --logo-from: #ff9a6b;
   --logo-to: #ffc46b;
   --noise-opacity: 0.035;
@@ -226,6 +197,14 @@ html[data-theme='dark'] {
   }
 }
 
+/* Frosted card that floats above a photo (hero chips, photo badges, meta pills). */
+@utility glass {
+  background-color: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  box-shadow: var(--shadow-glow);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
 @utility text-balance {
   text-wrap: balance;
 }
@@ -255,8 +234,4 @@ html[data-theme='dark'] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.section-mask {
-  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
 }

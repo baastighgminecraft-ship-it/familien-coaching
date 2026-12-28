@@ -5,7 +5,6 @@ import { Faq } from './sections/Faq'
 import { Features } from './sections/Features'
 import { Footer } from './sections/Footer'
 import { Hero } from './sections/Hero'
-import { LogoCloud } from './sections/LogoCloud'
 import { Metrics } from './sections/Metrics'
 import { Nav } from './sections/Nav'
 import { Pricing } from './sections/Pricing'
@@ -22,7 +21,6 @@ export function App() {
         <Nav />
         <main>
           <Hero />
-          <LogoCloud />
           <Features />
           <Steps />
           <Showcase />

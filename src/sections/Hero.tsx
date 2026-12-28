@@ -1,10 +1,10 @@
 import { motion } from 'motion/react'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight, Heart, Sparkles, Star } from 'lucide-react'
 
+import heroFamily from '../assets/photos/hero-family.webp'
 import { Aurora } from '../components/Aurora'
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
-import { DashboardMock } from '../components/DashboardMock'
 import { useContent } from '../i18n'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -87,10 +87,37 @@ export function Hero() {
         >
           <div
             aria-hidden
-            className="absolute -inset-x-10 -top-10 bottom-0 -z-10 rounded-[40px] [background-image:var(--hero-glow)] blur-2xl"
+            className="absolute -inset-x-8 -top-6 bottom-0 -z-10 rounded-[48px] [background-image:var(--hero-glow)] blur-3xl"
           />
-          <DashboardMock />
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-px h-40 bg-gradient-to-t from-bg to-transparent" />
+          <figure className="depth relative overflow-hidden rounded-[28px] bg-surface shadow-glow sm:rounded-[36px]">
+            <img
+              src={heroFamily}
+              alt={hero.photo.alt}
+              width={1392}
+              height={752}
+              fetchPriority="high"
+              decoding="async"
+              className="block aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 via-black/10 to-transparent"
+            />
+            <div className="glass absolute left-3 top-3 flex items-center gap-2 rounded-[14px] py-1.5 pl-2 pr-3 text-[12px] font-medium text-fg sm:left-5 sm:top-5 sm:text-[13px]">
+              <span className="grid size-5 shrink-0 place-items-center rounded-[7px] bg-accent/15 text-accent">
+                <Star className="size-3 fill-current" />
+              </span>
+              {hero.photo.rating}
+              <span className="text-muted">· {hero.photo.families}</span>
+            </div>
+            <figcaption className="glass absolute inset-x-3 bottom-3 rounded-[16px] p-3.5 text-left sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-sm sm:p-4">
+              <p className="text-[13px] font-medium leading-snug text-fg sm:text-[15px]">{hero.photo.quote}</p>
+              <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-muted">
+                <Heart className="size-3.5 shrink-0 text-accent" />
+                {hero.photo.quoteName}
+              </p>
+            </figcaption>
+          </figure>
         </motion.div>
       </Container>
     </section>

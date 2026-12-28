@@ -1,12 +1,12 @@
 # Familienband – Familiencoaching
 
 A bright, warm animated marketing page for a family coaching practice: hero
-with a live family-plan mock, partner cloud, services bento, how it works, a
-tabbed look inside, numbers, testimonials, pricing with an online/in-person
-toggle, FAQ, contact form and footer. Bright mode is the default; the sun/moon
-button in the header switches to dark mode and the choice is remembered.
-German is the default language, English is one click away. Every section is
-its own component and all copy lives in one file.
+with a family photo and rating card, a services grid with photos, how it works,
+a tabbed look inside with photos, numbers, testimonials, pricing with an
+online/in-person toggle, FAQ, contact form and footer. Bright mode is the
+default; the sun/moon button in the header switches to dark mode and the
+choice is remembered. German is the default language, English is one click
+away. Every section is its own component and all copy lives in one file.
 
 ## Run it
 
@@ -25,6 +25,10 @@ bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
   `src/components/ThemeToggle.tsx` flips it.
 - `src/sections/*` are the page sections. `src/App.tsx` stacks them; delete or
   reorder lines there to remove or move a section.
+- `src/assets/photos/*` holds the photos for the hero, the services cards and
+  the "look inside" tabs. The components import them, so Vite adds the right
+  path and hash for every base path; replace a file to swap a photo. Alt text
+  and photo labels live in `src/content.ts`.
 - `src/styles.css` holds the design tokens (colours, radii, fonts, keyframes).
   Colour tokens are defined twice: light values in `@theme` (the default) and
   dark overrides under `html[data-theme='dark']`; use the tokens (`bg`,
