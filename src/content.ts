@@ -35,6 +35,13 @@ const en = {
   language: {
     label: 'Language',
   },
+  theme: {
+    label: 'Appearance',
+    light: 'Bright mode',
+    dark: 'Dark mode',
+    toLight: 'Switch to bright mode',
+    toDark: 'Switch to dark mode',
+  },
   nav: {
     links: [
       { label: 'Services', href: '#features' },
@@ -394,6 +401,13 @@ const de: Content = {
   },
   language: {
     label: 'Sprache',
+  },
+  theme: {
+    label: 'Darstellung',
+    light: 'Helle Ansicht',
+    dark: 'Dunkle Ansicht',
+    toLight: 'Zur hellen Ansicht wechseln',
+    toDark: 'Zur dunklen Ansicht wechseln',
   },
   nav: {
     links: [
