@@ -26,7 +26,7 @@ export function Features() {
             const Visual = visuals[item.key]
             return (
               <Reveal key={item.key} delay={(i % 3) * 0.08} className={cx(item.span === 2 && 'md:col-span-2')}>
-                <article className="depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface shadow-glow transition-colors duration-300 hover:[--depth-edge:rgb(255_236_224/0.22)]">
+                <article className="depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface shadow-glow transition-colors duration-300 hover:[--depth-edge:var(--edge-strong)]">
                   <div className="relative flex-1 overflow-hidden">
                     <Visual />
                   </div>
@@ -51,7 +51,7 @@ function ConversationVisual() {
     <div className="absolute inset-0 p-6 pb-0">
       <div className="depth relative flex h-[calc(100%+2px)] flex-col gap-2.5 overflow-hidden rounded-t-[16px] bg-bg/50 p-5">
         <div className="flex items-center gap-2">
-          <div className="h-2.5 w-28 rounded-[4px] bg-white/[0.12]" />
+          <div className="h-2.5 w-28 rounded-[4px] bg-fg/[0.12]" />
           <div className="ml-auto flex">
             <Monogram initials="MW" hue={20} className="ring-2 ring-surface" />
             <Monogram initials="AW" hue={250} className="-ml-2 ring-2 ring-surface" />
@@ -83,7 +83,7 @@ function StepsVisual() {
     <div className="absolute inset-0 flex items-center justify-center p-6">
       <ol className="relative flex w-full max-w-[260px] flex-col gap-6">
         <svg aria-hidden className="absolute left-[19px] top-6 h-[calc(100%-48px)] w-px overflow-visible">
-          <line x1="0.5" y1="0" x2="0.5" y2="100%" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" strokeDasharray="4 6" className="animate-dash" strokeLinecap="round" />
+          <line x1="0.5" y1="0" x2="0.5" y2="100%" stroke="var(--edge-strong)" strokeWidth="1.5" strokeDasharray="4 6" className="animate-dash" strokeLinecap="round" />
         </svg>
         {steps.map((step, i) => (
           <motion.li
@@ -140,8 +140,8 @@ function BlocksVisual() {
             className="depth relative grid size-11 place-items-center rounded-[16px] text-[15px] font-semibold animate-float sm:size-13 sm:text-[17px]"
             style={{
               animationDelay: `${(i % 6) * 0.4}s`,
-              color: `hsl(${block.hue} ${block.sat}% 74%)`,
-              background: `linear-gradient(180deg, hsl(${block.hue} ${block.sat}% 55% / 0.18), hsl(${block.hue} ${block.sat}% 30% / 0.06))`,
+              color: `hsl(${block.hue} ${block.sat}% var(--block-lightness))`,
+              background: `linear-gradient(180deg, hsl(${block.hue} ${block.sat}% 55% / 0.2), hsl(${block.hue} ${block.sat}% 30% / 0.08))`,
             }}
           >
             {block.name[0]}

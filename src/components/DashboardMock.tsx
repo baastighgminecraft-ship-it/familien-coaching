@@ -11,7 +11,7 @@ const toneClass: Record<string, string> = {
   accent: 'bg-accent/15 text-accent',
   violet: 'bg-accent-3/15 text-accent-3',
   teal: 'bg-accent-2/15 text-accent-2',
-  muted: 'bg-white/[0.06] text-muted',
+  muted: 'bg-fg/[0.06] text-muted',
 }
 
 export function Monogram({ initials, hue, className }: { initials: string; hue: number; className?: string }) {
@@ -45,7 +45,7 @@ export function DashboardMock() {
                 key={item.label}
                 className={cx(
                   'flex h-8 items-center gap-2 rounded-[10px] px-2 text-[12px]',
-                  item.active ? 'bg-white/[0.07] text-fg' : 'text-muted',
+                  item.active ? 'bg-fg/[0.07] text-fg' : 'text-muted',
                 )}
               >
                 <Icon className="size-3.5" />
@@ -79,9 +79,9 @@ export function DashboardMock() {
             <span className="text-[13px] font-medium">{mock.week}</span>
             <span className="hidden text-[12px] text-faint sm:inline">{mock.dateRange}</span>
           </div>
-          <div className="depth relative flex items-center gap-1 rounded-[10px] bg-white/[0.04] p-0.5 text-[11px]">
+          <div className="depth relative flex items-center gap-1 rounded-[10px] bg-fg/[0.04] p-0.5 text-[11px]">
             {mock.views.map((view, i) => (
-              <span key={view} className={cx('rounded-[8px] px-2 py-1', i === 0 ? 'bg-white/[0.08] text-fg' : 'text-muted')}>
+              <span key={view} className={cx('rounded-[8px] px-2 py-1', i === 0 ? 'bg-fg/[0.08] text-fg' : 'text-muted')}>
                 {view}
               </span>
             ))}
@@ -95,7 +95,7 @@ export function DashboardMock() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 + i * 0.08, duration: 0.5 }}
-              className="depth relative rounded-[14px] bg-white/[0.02] p-3"
+              className="depth relative rounded-[14px] bg-fg/[0.03] p-3"
             >
               <p className="text-[11px] text-muted">{kpi.label}</p>
               <div className="mt-1 flex items-baseline gap-2">
@@ -105,7 +105,7 @@ export function DashboardMock() {
             </motion.div>
           ))}
 
-          <div className="depth relative col-span-3 flex flex-col rounded-[14px] bg-white/[0.02] p-3 md:col-span-2">
+          <div className="depth relative col-span-3 flex flex-col rounded-[14px] bg-fg/[0.03] p-3 md:col-span-2">
             <div className="flex items-center justify-between">
               <p className="text-[12px] font-medium">{mock.throughput}</p>
               <span className="text-[11px] text-faint">{mock.throughputRange}</span>
@@ -121,7 +121,7 @@ export function DashboardMock() {
             </div>
           </div>
 
-          <div className="depth relative col-span-3 hidden flex-col rounded-[14px] bg-white/[0.02] p-3 md:col-span-1 md:flex">
+          <div className="depth relative col-span-3 hidden flex-col rounded-[14px] bg-fg/[0.03] p-3 md:col-span-1 md:flex">
             <p className="text-[12px] font-medium">{mock.needsYou}</p>
             <ul className="mt-2 flex flex-col gap-2">
               {mock.rows.map((row, i) => (
@@ -158,16 +158,16 @@ function Chart() {
     <svg viewBox={`0 0 ${w} ${h}`} className="mt-3 h-auto max-h-[180px] w-full flex-1" preserveAspectRatio="none">
       <defs>
         <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff7a45" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#ff7a45" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--color-accent)" stopOpacity="0.35" />
+          <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ff7a45" />
-          <stop offset="1" stopColor="#ffb547" />
+          <stop offset="0" stopColor="var(--color-accent)" />
+          <stop offset="1" stopColor="var(--color-accent-2)" />
         </linearGradient>
       </defs>
       {[0.25, 0.5, 0.75].map((f) => (
-        <line key={f} x1="0" x2={w} y1={h * f} y2={h * f} stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+        <line key={f} x1="0" x2={w} y1={h * f} y2={h * f} stroke="var(--color-line)" strokeWidth="1" />
       ))}
       <motion.path
         d={area}
@@ -191,7 +191,7 @@ function Chart() {
         cx={coords[coords.length - 1][0]}
         cy={coords[coords.length - 1][1]}
         r="4"
-        fill="#ffb547"
+        fill="var(--color-accent-2)"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 2, duration: 0.3 }}
