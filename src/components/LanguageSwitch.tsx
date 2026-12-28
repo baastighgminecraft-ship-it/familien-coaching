@@ -11,7 +11,7 @@ export function LanguageSwitch() {
     <div
       role="group"
       aria-label={t.language.label}
-      className="depth relative flex h-9 shrink-0 items-center gap-0.5 rounded-[12px] bg-white/[0.04] p-0.5"
+      className="depth relative flex h-9 shrink-0 items-center gap-0.5 rounded-[12px] bg-fg/[0.04] p-0.5"
     >
       {locales.map((code) => {
         const active = code === locale
@@ -25,8 +25,8 @@ export function LanguageSwitch() {
             aria-label={localeNames[code]}
             title={localeNames[code]}
             className={cx(
-              'flex h-8 items-center gap-1.5 rounded-[9px] px-2 text-[12px] font-medium transition-colors',
-              active ? 'bg-white/[0.1] text-fg' : 'text-muted hover:bg-white/[0.04] hover:text-fg',
+              'flex h-8 items-center gap-1.5 rounded-[9px] px-1.5 text-[12px] font-medium transition-colors sm:px-2',
+              active ? 'bg-fg/[0.1] text-fg' : 'text-muted hover:bg-fg/[0.04] hover:text-fg',
             )}
           >
             <Flag code={code} />
@@ -49,7 +49,7 @@ function Flag({ code }: { code: Locale }) {
       <svg
         viewBox="0 0 18 12"
         aria-hidden
-        className="h-3 w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-white/25"
+        className="h-3 w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-fg/20"
       >
         <rect width="18" height="4" fill="#151515" />
         <rect y="4" width="18" height="4" fill="#DD0000" />
@@ -63,7 +63,7 @@ function Flag({ code }: { code: Locale }) {
     <svg
       viewBox="0 0 60 30"
       aria-hidden
-      className="h-3 w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-white/25"
+      className="h-3 w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-fg/20"
     >
       <clipPath id={clipId}>
         <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />

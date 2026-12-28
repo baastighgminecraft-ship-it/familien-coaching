@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { Button } from '../components/Button'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { Logo } from '../components/Logo'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useContent } from '../i18n'
 import { cx } from '../lib/cx'
 
@@ -35,24 +36,25 @@ export function Nav() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cx(
           'relative flex h-14 w-full max-w-[1120px] items-center justify-between gap-2 rounded-control-lg px-3 pl-4 transition-[background-color,box-shadow] duration-300',
-          scrolled || open ? 'depth bg-bg/70 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl' : 'bg-transparent',
+          scrolled || open ? 'depth bg-bg/70 [box-shadow:var(--nav-shadow)] backdrop-blur-xl' : 'bg-transparent',
         )}
       >
-        <Logo />
+        <Logo nameClassName="hidden min-[360px]:inline" />
         <ul className="hidden items-center gap-1 md:flex">
           {nav.links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex h-9 items-center rounded-[12px] px-3 text-[14px] text-muted transition-colors hover:bg-white/[0.06] hover:text-fg"
+                className="inline-flex h-9 items-center rounded-[12px] px-3 text-[14px] text-muted transition-colors hover:bg-fg/[0.06] hover:text-fg"
               >
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <LanguageSwitch />
+          <ThemeToggle />
           <div className="hidden items-center gap-2 lg:flex">
             <Button href={nav.cta.href} className="h-9! rounded-[12px] px-4 text-[14px]">
               {nav.cta.label}
@@ -63,7 +65,7 @@ export function Nav() {
             aria-label={open ? nav.menuClose : nav.menuOpen}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-white/[0.06] lg:hidden"
+            className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-fg/[0.06] lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -86,7 +88,7 @@ export function Nav() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="flex h-12 items-center rounded-control px-3 text-[16px] text-fg transition-colors hover:bg-white/[0.06]"
+                    className="flex h-12 items-center rounded-control px-3 text-[16px] text-fg transition-colors hover:bg-fg/[0.06]"
                   >
                     {link.label}
                   </a>

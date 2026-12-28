@@ -6,12 +6,12 @@ type Variant = 'primary' | 'secondary'
 type Size = 'md' | 'lg'
 
 const base =
-  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,transform,box-shadow] duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
+  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,transform,box-shadow,filter] duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-fg text-bg shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_8px_24px_-12px_rgb(255_255_255/0.5)] hover:bg-white',
-  secondary: 'depth relative bg-white/[0.04] text-fg hover:bg-white/[0.08] hover:[--depth-edge:rgb(255_236_224/0.24)]',
+    'bg-[image:var(--cta-bg)] text-[color:var(--cta-fg)] [box-shadow:var(--cta-shadow)] hover:brightness-105',
+  secondary: 'depth relative bg-fg/[0.04] text-fg hover:bg-fg/[0.08] hover:[--depth-edge:var(--edge-strong)]',
 }
 
 // Heights match the inputs they sit beside: md = 44px, lg = 52px.

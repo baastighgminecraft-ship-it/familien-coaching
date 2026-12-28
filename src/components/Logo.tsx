@@ -13,8 +13,8 @@ export function LogoMark({ className }: { className?: string }) {
       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="url(#logo-g)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         <defs>
           <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ff9a6b" />
-            <stop offset="1" stopColor="#ffc46b" />
+            <stop offset="0" stopColor="var(--logo-from)" />
+            <stop offset="1" stopColor="var(--logo-to)" />
           </linearGradient>
         </defs>
         <path d="M6 16 12 6l6 10" />
@@ -24,12 +24,12 @@ export function LogoMark({ className }: { className?: string }) {
   )
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, nameClassName }: { className?: string; nameClassName?: string }) {
   const { brand } = useContent()
   return (
-    <a href="#" className={cx('inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg', className)}>
+    <a href="#" className={cx('inline-flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg', className)}>
       <LogoMark />
-      {brand.name}
+      <span className={nameClassName}>{brand.name}</span>
     </a>
   )
 }
