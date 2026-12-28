@@ -10,7 +10,7 @@ export function Testimonials() {
     <section id="customers" className="scroll-mt-24 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow={testimonials.eyebrow} title={testimonials.title} />
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {testimonials.items.map((t, i) => (
             <Reveal key={t.name} delay={(i % 3) * 0.08} className="h-full">
               <figure className="depth relative flex h-full flex-col justify-between rounded-card bg-surface p-6 shadow-glow">

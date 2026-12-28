@@ -14,7 +14,7 @@ const en = {
   meta: {
     title: `${brandName} — Family coaching for more ease in everyday life`,
     description:
-      'Family coaching for parents, children and teenagers. Talk together again and understand each other – in person and online. First call free.',
+      'Family coaching for parents, children and teenagers. Talk together again and understand each other – by video or phone. First call free.',
   },
   brand: {
     name: brandName,
@@ -46,10 +46,10 @@ const en = {
     title: ['Talk together again', 'and truly understand'],
     highlight: 'understand',
     description:
-      'Family coaching for parents, children and teenagers. Together we find out what your family needs – with clear steps that hold up in everyday life. In person and online.',
+      'Family coaching for parents, children and teenagers. Together we find out what your family needs – with clear steps that hold up in everyday life. By video or phone.',
     primary: { label: 'Book a free first call', href: '#cta' },
     secondary: { label: 'See how it works', href: '#how' },
-    footnote: 'First call free and without obligation. In person and online.',
+    footnote: 'First call free and without obligation. By video or phone.',
     photo: {
       alt: 'A family of four laughs together on a bright cream sofa in a sunlit living room.',
       rating: '4.9 / 5',
@@ -115,15 +115,15 @@ const en = {
         key: 'first',
         title: 'First call',
         description: '20 minutes, free: we find out what is going on and whether I can help.',
-        alt: 'A family coach talks with a couple at a wooden table in a bright room.',
-        meta: 'Free · 20 minutes',
+        alt: 'Video call: a family coach talks to a couple over a laptop.',
+        meta: 'Free · Video or phone',
       },
       {
         key: 'sessions',
         title: 'Sessions',
-        description: 'At your home or by video – with clear steps for everyday life.',
+        description: 'By video or phone – with clear steps for everyday life.',
         alt: 'A mother and her teenage daughter talk openly to each other on a sofa.',
-        meta: '60 minutes · At home or online',
+        meta: '60 minutes · Video or phone',
       },
       {
         key: 'everyday',
@@ -158,7 +158,7 @@ const en = {
         hue: 170,
       },
       {
-        quote: 'Our daughter did not want to come at first. After the second session she asked when we were going again.',
+        quote: 'Our daughter did not want to join at first. After the second session she asked when the next video call was.',
         name: 'Nadia Özdemir',
         role: 'Mother of a daughter (13)',
         hue: 20,
@@ -186,21 +186,22 @@ const en = {
   pricing: {
     eyebrow: 'Pricing',
     title: 'Clear prices, no surprises',
-    description: 'The first call is free. After that you only book the sessions you need.',
-    periodLabel: 'Format: online or in person',
-    inPersonNote: 'Home visit',
-    periods: { online: 'Online', inPerson: 'In person' },
+    description: 'The first call is free. After that you only book the sessions you need – by video or phone.',
+    formatsLabel: 'Format: video or phone',
+    formats: [
+      { key: 'video' as const, label: 'Video call' },
+      { key: 'phone' as const, label: 'Phone call' },
+    ],
     popular: 'Popular',
     tiers: [
       {
         name: 'First call',
-        online: 0,
-        inPerson: 0,
+        price: 0,
         description: 'Get to know me and describe what is going on.',
         cta: 'Request a call',
         unit: 'free and without obligation',
         features: [
-          '20 minutes, by phone or online',
+          '20 minutes by video or phone',
           'Honest check whether it is a good fit',
           'One first concrete idea for your everyday life',
           'No obligation',
@@ -208,14 +209,13 @@ const en = {
       },
       {
         name: 'Single session',
-        online: 89,
-        inPerson: 109,
+        price: 89,
         description: 'One session for parents, one child or the whole family.',
         cta: 'Book a session',
         unit: 'per session (60 min)',
         popular: true,
         features: [
-          '60 minutes, in person or by video',
+          '60 minutes by video or phone',
           'Flexible times, also in the evening',
           'Small steps for everyday life',
           'Exercises and materials included',
@@ -224,13 +224,12 @@ const en = {
       },
       {
         name: 'Family package',
-        online: 390,
-        inPerson: 490,
+        price: 390,
         description: 'Five sessions for coaching that really makes a difference.',
         cta: 'Request the package',
         unit: 'for 5 sessions',
         features: [
-          '5 sessions of 60 minutes',
+          '5 sessions of 60 minutes by video or phone',
           'Parents and children together',
           'Plan with rituals for everyday life',
           'Reachable between sessions',
@@ -256,7 +255,11 @@ const en = {
       },
       {
         q: 'What does family coaching cost?',
-        a: 'The first call is free. A session (60 minutes) costs €89 online or €109 at your home. The 5-session package costs €390 online or €490 in person.',
+        a: 'The first call is free. A session (60 minutes) costs €89 by video or phone. The 5-session package costs €390.',
+      },
+      {
+        q: 'Does the coaching take place at our home?',
+        a: 'No. Every call – from the first call to the last session – takes place by video or phone. You only need a quiet spot and a stable connection.',
       },
       {
         q: 'Does health insurance cover the cost?',
@@ -299,7 +302,7 @@ const de: Content = {
   meta: {
     title: `${brandName} — Familiencoaching für mehr Leichtigkeit im Alltag`,
     description:
-      'Familiencoaching für Eltern, Kinder und Jugendliche. Wieder miteinander reden und sich verstehen – vor Ort und online. Erstgespräch kostenlos.',
+      'Familiencoaching für Eltern, Kinder und Jugendliche. Wieder miteinander reden und sich verstehen – per Video oder Telefon. Erstgespräch kostenlos.',
   },
   brand: {
     name: brandName,
@@ -331,10 +334,10 @@ const de: Content = {
     title: ['Wieder miteinander reden', 'und sich verstehen'],
     highlight: 'verstehen',
     description:
-      'Familiencoaching für Eltern, Kinder und Jugendliche. Gemeinsam finden wir heraus, was Ihre Familie braucht – mit klaren Schritten, die im Alltag halten. Vor Ort und online.',
+      'Familiencoaching für Eltern, Kinder und Jugendliche. Gemeinsam finden wir heraus, was Ihre Familie braucht – mit klaren Schritten, die im Alltag halten. Per Video oder Telefon.',
     primary: { label: 'Kostenloses Erstgespräch', href: '#cta' },
     secondary: { label: 'So funktioniert’s', href: '#how' },
-    footnote: 'Erstgespräch kostenlos und unverbindlich. Vor Ort und online.',
+    footnote: 'Erstgespräch kostenlos und unverbindlich. Per Video oder Telefon.',
     photo: {
       alt: 'Eine Familie mit zwei Kindern lacht gemeinsam auf einem hellen Sofa in einem sonnigen Wohnzimmer.',
       rating: '4,9 / 5',
@@ -400,15 +403,15 @@ const de: Content = {
         key: 'first',
         title: 'Erstgespräch',
         description: '20 Minuten, kostenlos: Wir klären, worum es geht und ob ich Ihnen helfen kann.',
-        alt: 'Eine Familiencoach spricht in einem hellen Raum am Holztisch mit einem Elternpaar.',
-        meta: 'Kostenlos · 20 Minuten',
+        alt: 'Videoanruf: Eine Familiencoach spricht über den Laptop mit einem Elternpaar.',
+        meta: 'Kostenlos · Video oder Telefon',
       },
       {
         key: 'sessions',
         title: 'Sitzungen',
-        description: 'Vor Ort bei Ihnen zu Hause oder per Video – mit klaren Schritten für den Alltag.',
+        description: 'Per Video oder Telefon – mit klaren Schritten für den Alltag.',
         alt: 'Eine Mutter und ihre jugendliche Tochter sprechen offen auf dem Sofa miteinander.',
-        meta: '60 Minuten · Vor Ort oder online',
+        meta: '60 Minuten · Video oder Telefon',
       },
       {
         key: 'everyday',
@@ -443,7 +446,7 @@ const de: Content = {
         hue: 170,
       },
       {
-        quote: 'Unsere Tochter wollte erst nicht mitkommen. Nach der zweiten Sitzung hat sie gefragt, wann wir wieder hinfahren.',
+        quote: 'Unsere Tochter wollte erst nicht mitmachen. Nach der zweiten Sitzung hat sie gefragt, wann der nächste Videoanruf ist.',
         name: 'Nadia Özdemir',
         role: 'Mutter einer Tochter (13)',
         hue: 20,
@@ -471,21 +474,22 @@ const de: Content = {
   pricing: {
     eyebrow: 'Preise',
     title: 'Klare Preise, keine Überraschungen',
-    description: 'Das Erstgespräch ist kostenlos. Danach buchen Sie nur die Sitzungen, die Sie brauchen.',
-    periodLabel: 'Format: online oder vor Ort',
-    inPersonNote: 'Hausbesuch',
-    periods: { online: 'Online', inPerson: 'Vor Ort' },
+    description: 'Das Erstgespräch ist kostenlos. Danach buchen Sie nur die Sitzungen, die Sie brauchen – per Video oder Telefon.',
+    formatsLabel: 'Format: Video oder Telefon',
+    formats: [
+      { key: 'video', label: 'Videoanruf' },
+      { key: 'phone', label: 'Telefonanruf' },
+    ],
     popular: 'Beliebt',
     tiers: [
       {
         name: 'Erstgespräch',
-        online: 0,
-        inPerson: 0,
+        price: 0,
         description: 'Lernen Sie mich kennen und schildern Sie Ihr Anliegen.',
         cta: 'Termin anfragen',
         unit: 'kostenlos & unverbindlich',
         features: [
-          '20 Minuten, telefonisch oder online',
+          '20 Minuten per Video oder Telefon',
           'Ehrliche Einschätzung, ob es passt',
           'Erste konkrete Idee für Ihren Alltag',
           'Keine Verpflichtung',
@@ -493,14 +497,13 @@ const de: Content = {
       },
       {
         name: 'Einzelbegleitung',
-        online: 89,
-        inPerson: 109,
+        price: 89,
         description: 'Eine Sitzung für Eltern, ein Kind oder die ganze Familie.',
         cta: 'Sitzung buchen',
         unit: 'pro Sitzung (60 Min.)',
         popular: true,
         features: [
-          '60 Minuten, vor Ort oder per Video',
+          '60 Minuten per Video oder Telefon',
           'Termine flexibel, auch abends',
           'Kleine Schritte für den Alltag',
           'Übungen und Materialien inklusive',
@@ -509,13 +512,12 @@ const de: Content = {
       },
       {
         name: 'Familienpaket',
-        online: 390,
-        inPerson: 490,
+        price: 390,
         description: 'Fünf Sitzungen für eine Begleitung, die wirklich etwas verändert.',
         cta: 'Paket anfragen',
         unit: 'für 5 Sitzungen',
         features: [
-          '5 Sitzungen à 60 Minuten',
+          '5 Sitzungen à 60 Minuten per Video oder Telefon',
           'Eltern und Kinder gemeinsam',
           'Plan mit Ritualen für den Alltag',
           'Zwischen den Sitzungen erreichbar',
@@ -541,7 +543,11 @@ const de: Content = {
       },
       {
         q: 'Was kostet Familiencoaching?',
-        a: 'Das Erstgespräch ist kostenlos. Eine Sitzung (60 Minuten) kostet 89 € online oder 109 € bei Ihnen zu Hause. Das 5er-Paket kostet 390 € online oder 490 € vor Ort.',
+        a: 'Das Erstgespräch ist kostenlos. Eine Sitzung (60 Minuten) kostet 89 € per Video oder Telefon. Das 5er-Paket kostet 390 €.',
+      },
+      {
+        q: 'Findet die Begleitung bei uns zu Hause statt?',
+        a: 'Nein. Alle Gespräche – vom Erstgespräch bis zur letzten Sitzung – finden per Video oder Telefon statt. Sie brauchen nur einen ruhigen Platz und eine stabile Verbindung.',
       },
       {
         q: 'Übernimmt die Krankenkasse die Kosten?',

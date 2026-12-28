@@ -2,8 +2,8 @@
 
 A bright, warm animated marketing page for a family coaching practice: hero
 with a family photo and rating card, a services grid with photos, how it works,
-a tabbed look inside with photos, numbers, testimonials, pricing with an
-online/in-person toggle, FAQ, contact form and footer. Bright mode is the
+a tabbed look inside with photos, numbers, testimonials, pricing (all calls
+by video or phone), FAQ, contact form and footer. Bright mode is the
 default; the sun/moon button in the header switches to dark mode and the
 choice is remembered. German is the default language, English is one click
 away. Every section is its own component and all copy lives in one file.

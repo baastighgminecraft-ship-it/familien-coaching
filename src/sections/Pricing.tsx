@@ -1,7 +1,7 @@
-import { motion } from 'motion/react'
-import { Check } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { Check, Phone, Video } from 'lucide-react'
+import type { ComponentType } from 'react'
 
+import type { Content } from '../content'
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
 import { Reveal } from '../components/Reveal'
@@ -9,58 +9,35 @@ import { SectionHeading } from '../components/SectionHeading'
 import { useContent, useI18n } from '../i18n'
 import { cx } from '../lib/cx'
 
+type FormatKey = Content['pricing']['formats'][number]['key']
+
+// Every session is a video or phone call, so the pricing section only lists
+// the two formats instead of a location toggle. Icons are keyed by format.
+const formatIcons: Record<FormatKey, ComponentType<{ className?: string }>> = {
+  video: Video,
+  phone: Phone,
+}
+
 export function Pricing() {
   const { pricing } = useContent()
   const { locale } = useI18n()
-  const [inPerson, setInPerson] = useState(false)
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
-  const periods = ['online', 'inPerson'] as const
-  function select(period: (typeof periods)[number], focus = false) {
-    setInPerson(period === 'inPerson')
-    if (focus) tabRefs.current[period]?.focus()
-  }
   return (
     <section id="pricing" className="scroll-mt-24 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow={pricing.eyebrow} title={pricing.title} description={pricing.description} />
 
         <Reveal className="mt-10 flex justify-center">
-          <div
-            role="radiogroup"
-            aria-label={pricing.periodLabel}
-            onKeyDown={(event) => {
-              if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key)) {
-                event.preventDefault()
-                select(inPerson ? 'online' : 'inPerson', true)
-              }
-            }}
-            className="depth relative grid h-11 grid-cols-[auto_auto] rounded-control bg-surface p-1 text-[14px]"
-          >
-            {periods.map((period) => {
-              const selected = (period === 'inPerson') === inPerson
+          <div role="group" aria-label={pricing.formatsLabel} className="flex flex-wrap justify-center gap-2">
+            {pricing.formats.map((format) => {
+              const Icon = formatIcons[format.key]
               return (
-                <button
-                  key={period}
-                  ref={(el) => {
-                    tabRefs.current[period] = el
-                  }}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => select(period)}
-                  className={cx('relative z-10 flex items-center justify-center gap-2 rounded-[10px] px-5 transition-colors', selected ? 'text-fg' : 'text-muted hover:text-fg')}
+                <span
+                  key={format.key}
+                  className="depth relative inline-flex h-11 items-center gap-2 rounded-control bg-surface px-4 text-[14px] font-medium text-fg"
                 >
-                  {selected && (
-                    <motion.span
-                      layoutId="billing-pill"
-                      className="absolute inset-0 -z-10 rounded-[10px] bg-fg/[0.08]"
-                      transition={{ type: 'spring', stiffness: 500, damping: 40 }}
-                    />
-                  )}
-                  {pricing.periods[period]}
-                  {period === 'inPerson' && <span className="rounded-[6px] bg-accent-2/15 px-1.5 py-0.5 text-[11px] text-accent-2">{pricing.inPersonNote}</span>}
-                </button>
+                  <Icon className="size-4 text-accent" />
+                  {format.label}
+                </span>
               )
             })}
           </div>
@@ -68,8 +45,7 @@ export function Pricing() {
 
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {pricing.tiers.map((tier, i) => {
-            const price = inPerson ? tier.inPerson : tier.online
-            const priceLabel = locale === 'de' ? `${price} €` : `€${price}`
+            const priceLabel = locale === 'de' ? `${tier.price} €` : `€${tier.price}`
             return (
               <Reveal key={tier.name} delay={i * 0.08} className="h-full">
                 <article
