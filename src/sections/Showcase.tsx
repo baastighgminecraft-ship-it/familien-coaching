@@ -28,7 +28,7 @@ export function Showcase() {
                       aria-pressed={isActive}
                       className={cx(
                         'relative w-full rounded-card-sm px-5 py-4 text-left transition-colors',
-                        isActive ? 'bg-surface' : 'hover:bg-white/[0.03]',
+                        isActive ? 'bg-surface' : 'hover:bg-fg/[0.03]',
                       )}
                     >
                       {isActive && (
@@ -85,7 +85,7 @@ function InboxPanel() {
           transition={{ delay: i * 0.06 }}
           className={cx(
             'depth relative flex items-center gap-3 rounded-[14px] px-4 py-3',
-            i === 0 ? 'bg-white/[0.04] [--depth-edge:rgb(255_236_224/0.22)]' : '[--depth-edge:var(--color-line)]',
+            i === 0 ? 'bg-fg/[0.04] [--depth-edge:var(--edge-strong)]' : '[--depth-edge:var(--color-line)]',
           )}
         >
           <Monogram initials={item.who} hue={item.hue} className="size-7 text-[11px]" />
@@ -113,7 +113,7 @@ function BoardPanel() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: ci * 0.05 + i * 0.06 }}
-              className="depth relative rounded-[12px] bg-white/[0.03] p-3"
+              className="depth relative rounded-[12px] bg-fg/[0.03] p-3"
             >
               <p className="text-[12px] leading-snug sm:text-[13px]">{card}</p>
               <div className="mt-3 flex items-center justify-between">
@@ -131,8 +131,8 @@ function BoardPanel() {
 function ReportPanel() {
   const { report } = useContent().showcase.panels
   const series = [
-    { label: report.goodTalks, values: [30, 36, 40, 48, 54, 60, 66, 74], color: '#ff7a45' },
-    { label: report.conflict, values: [78, 72, 70, 62, 54, 46, 40, 32], color: '#ff4d6d' },
+    { label: report.goodTalks, values: [30, 36, 40, 48, 54, 60, 66, 74], color: 'var(--color-accent)' },
+    { label: report.conflict, values: [78, 72, 70, 62, 54, 46, 40, 32], color: 'var(--color-accent-3)' },
   ]
   const w = 600
   const h = 220
@@ -149,7 +149,7 @@ function ReportPanel() {
       </div>
       <svg viewBox={`0 0 ${w} ${h}`} className="mt-4 h-full w-full flex-1" preserveAspectRatio="none">
         {[0.25, 0.5, 0.75].map((f) => (
-          <line key={f} x1="0" x2={w} y1={h * f} y2={h * f} stroke="rgba(255,255,255,0.06)" />
+          <line key={f} x1="0" x2={w} y1={h * f} y2={h * f} stroke="var(--color-line)" />
         ))}
         {series.map((s) => {
           const step = w / (s.values.length - 1)

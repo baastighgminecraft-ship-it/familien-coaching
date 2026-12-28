@@ -55,7 +55,7 @@ export function Cta() {
               <p className="mt-4 text-[16px] text-muted sm:text-[18px]">{cta.description}</p>
 
               {state === 'done' ? (
-                <p className="depth relative mx-auto mt-8 inline-flex h-13 items-center gap-2 rounded-control-lg bg-accent-2/10 px-5 text-[15px] text-accent-2 [--depth-edge:rgb(255_181_71/0.35)]">
+                <p className="depth relative mx-auto mt-8 inline-flex h-13 items-center gap-2 rounded-control-lg bg-accent-2/10 px-5 text-[15px] text-accent-2 [--depth-edge:var(--edge-accent-2)]">
                   <Check className="size-4" />
                   {cta.success}
                 </p>
@@ -71,7 +71,7 @@ export function Cta() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={cta.placeholder}
-                    className="depth relative h-13 min-w-0 flex-1 rounded-control-lg bg-bg/60 px-5 text-[15px] text-fg placeholder:text-faint backdrop-blur focus:outline-none focus:[--depth-edge:rgb(255_122_69/0.7)]"
+                    className="depth relative h-13 min-w-0 flex-1 rounded-control-lg bg-bg/60 px-5 text-[15px] text-fg placeholder:text-faint backdrop-blur focus:outline-none focus:[--depth-edge:var(--edge-focus)]"
                   />
                   <Button size="lg" type="submit" disabled={state === 'sending'}>
                     {cta.button}
