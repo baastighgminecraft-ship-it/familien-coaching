@@ -22,13 +22,21 @@ export function Cta() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       })
+      const isJson = response.headers.get('content-type')?.includes('application/json') ?? false
+      if (!isJson) throw new Error('static_host')
       const body = (await response.json().catch(() => ({}))) as { code?: string }
       if (!response.ok) throw new Error(typeof body.code === 'string' ? body.code : '')
       setState('done')
       setMessage('')
     } catch (error) {
-      // Map server error codes to copy in the active language; never show raw text.
       const code = error instanceof Error ? error.message : ''
+      // Static hosts like GitHub Pages have no API route; the demo form still completes there.
+      if (code === 'static_host') {
+        setState('done')
+        setMessage('')
+        return
+      }
+      // Map server error codes to copy in the active language; never show raw text.
       setState('error')
       setMessage(code === 'invalid_email' ? cta.errors.invalidEmail : cta.errors.generic)
     }

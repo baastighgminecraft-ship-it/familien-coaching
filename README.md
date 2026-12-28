@@ -33,7 +33,7 @@ bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
 Every push to `main` runs `.github/workflows/deploy.yml`. It builds the static
 client with the repository name as base path and publishes `dist/client` to
 GitHub Pages. The `/api/subscribe` route only exists in the Cloudflare Worker
-build, so the demo form shows its error message on Pages.
+build, so on Pages the demo form completes without sending the address.
 
 ## Deploy with Freebuff Sites
 

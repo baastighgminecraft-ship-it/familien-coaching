@@ -54,7 +54,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <LanguageSwitch />
           <div className="hidden items-center gap-2 lg:flex">
-            <Button href={nav.cta.href} className="h-9 rounded-[12px] px-4 text-[14px]">
+            <Button href={nav.cta.href} className="h-9! rounded-[12px] px-4 text-[14px]">
               {nav.cta.label}
             </Button>
           </div>
