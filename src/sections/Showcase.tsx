@@ -44,7 +44,7 @@ export function Showcase() {
                       <span className="relative mt-1 block text-[14px] leading-relaxed text-muted">{tab.description}</span>
                     </button>
                   </li>
-                )
+                )}
               })}
             </ul>
           </Reveal>
@@ -131,8 +131,8 @@ function BoardPanel() {
 function ReportPanel() {
   const { report } = useContent().showcase.panels
   const series = [
-    { label: report.velocity, values: [40, 48, 44, 56, 62, 58, 70], color: '#ff7a45' },
-    { label: report.cycleTime, values: [70, 64, 66, 58, 52, 50, 44], color: '#ffb547' },
+    { label: report.goodTalks, values: [30, 36, 40, 48, 54, 60, 66, 74], color: '#ff7a45' },
+    { label: report.conflict, values: [78, 72, 70, 62, 54, 46, 40, 32], color: '#ff4d6d' },
   ]
   const w = 600
   const h = 220

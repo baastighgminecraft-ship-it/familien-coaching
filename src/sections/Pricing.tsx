@@ -12,23 +12,23 @@ import { cx } from '../lib/cx'
 export function Pricing() {
   const { pricing } = useContent()
   const { locale } = useI18n()
-  const [yearly, setYearly] = useState(true)
+  const [inPerson, setInPerson] = useState(false)
   return (
     <section id="pricing" className="scroll-mt-24 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow={pricing.eyebrow} title={pricing.title} description={pricing.description} />
 
         <Reveal className="mt-10 flex justify-center">
-          <div role="radiogroup" className="depth relative grid h-11 grid-cols-2 rounded-control bg-surface p-1 text-[14px]">
-            {(['monthly', 'yearly'] as const).map((period) => {
-              const selected = (period === 'yearly') === yearly
+          <div role="radiogroup" className="depth relative grid h-11 grid-cols-[auto_auto] rounded-control bg-surface p-1 text-[14px]">
+            {(['online', 'inPerson'] as const).map((period) => {
+              const selected = (period === 'inPerson') === inPerson
               return (
                 <button
                   key={period}
                   type="button"
                   role="radio"
                   aria-checked={selected}
-                  onClick={() => setYearly(period === 'yearly')}
+                  onClick={() => setInPerson(period === 'inPerson')}
                   className={cx('relative z-10 flex items-center justify-center gap-2 rounded-[10px] px-5 transition-colors', selected ? 'text-fg' : 'text-muted hover:text-fg')}
                 >
                   {selected && (
@@ -39,7 +39,7 @@ export function Pricing() {
                     />
                   )}
                   {pricing.periods[period]}
-                  {period === 'yearly' && <span className="rounded-[6px] bg-accent-2/15 px-1.5 py-0.5 text-[11px] text-accent-2">{pricing.yearlyNote}</span>}
+                  {period === 'inPerson' && <span className="rounded-[6px] bg-accent-2/15 px-1.5 py-0.5 text-[11px] text-accent-2">{pricing.inPersonNote}</span>}
                 </button>
               )
             })}
@@ -48,8 +48,8 @@ export function Pricing() {
 
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {pricing.tiers.map((tier, i) => {
-            const price = yearly ? tier.yearly : tier.monthly
-            const priceLabel = locale === 'de' ? `${price} $` : `$${price}`
+            const price = inPerson ? tier.inPerson : tier.online
+            const priceLabel = locale === 'de' ? `${price} €` : `€${price}`
             return (
               <Reveal key={tier.name} delay={i * 0.08} className="h-full">
                 <article
@@ -63,9 +63,9 @@ export function Pricing() {
                   )}
                   <h3 className="text-[16px] font-semibold">{tier.name}</h3>
                   <p className="mt-1 min-h-[44px] text-[14px] leading-snug text-muted">{tier.description}</p>
-                  <div className="mt-6 flex items-baseline gap-1">
+                  <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                     <span className="text-[44px] font-semibold leading-none tracking-[-0.03em] tabular-nums">{priceLabel}</span>
-                    <span className="text-[14px] text-muted">{price === 0 ? pricing.forever : pricing.perMonth}</span>
+                    <span className="text-[14px] text-muted">{tier.unit}</span>
                   </div>
                   <Button variant={tier.popular ? 'primary' : 'secondary'} className="mt-7 w-full">
                     {tier.cta}

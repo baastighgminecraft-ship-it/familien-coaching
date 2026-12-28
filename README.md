@@ -1,9 +1,10 @@
-# SaaS landing page
+# Familienband – Familiencoaching
 
-A dark, animated marketing page for a software product: hero with a live
-product mock, logo cloud, feature bento, how it works, a tabbed showcase,
-metrics, testimonials, pricing with a billing toggle, FAQ, email capture and
-footer. Every section is its own component and all copy lives in one file.
+A dark, animated marketing page for a family coaching practice: hero with a
+live family-plan mock, partner cloud, services bento, how it works, a tabbed
+look inside, numbers, testimonials, pricing with an online/in-person toggle,
+FAQ, contact form and footer. German is the default language, English is one
+click away. Every section is its own component and all copy lives in one file.
 
 ## Run it
 

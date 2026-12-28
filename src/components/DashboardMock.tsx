@@ -1,11 +1,11 @@
 import { motion } from 'motion/react'
-import { BarChart3, Inbox, KanbanSquare, Layers, Target } from 'lucide-react'
+import { BookOpen, CalendarDays, Home, LineChart, ListChecks } from 'lucide-react'
 
 import { LogoMark } from './Logo'
 import { useContent } from '../i18n'
 import { cx } from '../lib/cx'
 
-const navIcons = [Inbox, Layers, KanbanSquare, BarChart3, Target]
+const navIcons = [Home, CalendarDays, ListChecks, LineChart, BookOpen]
 
 const toneClass: Record<string, string> = {
   accent: 'bg-accent/15 text-accent',
@@ -65,9 +65,9 @@ export function DashboardMock() {
           ))}
         </ul>
         <div className="mt-auto flex items-center gap-1.5 px-1.5">
-          <Monogram initials="MC" hue={250} />
-          <Monogram initials="DO" hue={170} className="-ml-3 ring-2 ring-bg" />
-          <Monogram initials="SM" hue={20} className="-ml-3 ring-2 ring-bg" />
+          <Monogram initials="AW" hue={250} />
+          <Monogram initials="TW" hue={170} className="-ml-3 ring-2 ring-bg" />
+          <Monogram initials="MW" hue={20} className="-ml-3 ring-2 ring-bg" />
           <span className="ml-1 text-[11px] text-faint">{mock.online}</span>
         </div>
       </aside>
