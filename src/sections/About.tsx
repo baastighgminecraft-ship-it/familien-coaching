@@ -17,8 +17,8 @@ export function About() {
               <img
                 src={fatimaPortrait}
                 alt={about.photoAlt}
-                width={880}
-                height={1184}
+                width={900}
+                height={1124}
                 loading="lazy"
                 decoding="async"
                 className="block aspect-[4/5] w-full object-cover"

@@ -110,7 +110,7 @@ const en = {
   about: {
     eyebrow: 'About me',
     title: `I’m ${coachName}.`,
-    photoAlt: `Portrait of ${coachName}, family coach, smiling warmly in a patterned headscarf and a rust-colored sweater.`,
+    photoAlt: `Portrait of ${coachName} wearing a light headscarf and a yellow top.`,
     caption: `${coachName}, your family coach`,
     paragraphs: [
       `I’m ${coachName} – family coach, mother and founder of Familienband. For twelve years I have been helping families talk to each other again and understand each other better.`,
@@ -445,7 +445,7 @@ const de: Content = {
   about: {
     eyebrow: 'Über mich',
     title: `Ich bin ${coachName}.`,
-    photoAlt: `Porträt von ${coachName}, Familiencoach, mit warmem Lächeln, gemustertem Kopftuch und rostrotem Pullover.`,
+    photoAlt: `Porträt von ${coachName} mit hellem Kopftuch und gelbem Oberteil.`,
     caption: `${coachName}, Ihre Familiencoach`,
     paragraphs: [
       `Ich bin ${coachName} – Familiencoach, Mutter und Gründerin von Familienband. Seit zwölf Jahren begleite ich Familien dabei, wieder miteinander zu reden und sich besser zu verstehen.`,
