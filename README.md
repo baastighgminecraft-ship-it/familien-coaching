@@ -1,10 +1,12 @@
 # Familienband – Familiencoaching
 
-A dark, animated marketing page for a family coaching practice: hero with a
-live family-plan mock, partner cloud, services bento, how it works, a tabbed
-look inside, numbers, testimonials, pricing with an online/in-person toggle,
-FAQ, contact form and footer. German is the default language, English is one
-click away. Every section is its own component and all copy lives in one file.
+A bright, warm animated marketing page for a family coaching practice: hero
+with a live family-plan mock, partner cloud, services bento, how it works, a
+tabbed look inside, numbers, testimonials, pricing with an online/in-person
+toggle, FAQ, contact form and footer. Bright mode is the default; the sun/moon
+button in the header switches to dark mode and the choice is remembered.
+German is the default language, English is one click away. Every section is
+its own component and all copy lives in one file.
 
 ## Run it
 
@@ -18,7 +20,13 @@ bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
 
 - `src/content.ts` holds every string in German (default) and English, plus
   prices and links. Start there. `src/i18n.tsx` keeps the active language and
-  the flag switch in `src/sections/Nav.tsx` flips it.
+  the flag switch in `src/sections/Nav.tsx` flips it. `src/theme.tsx` keeps the
+  active colour mode (bright by default, stored under `familienband:theme`) and
+  `src/components/ThemeToggle.tsx` flips it.
+- `src/styles.css` defines the colour tokens twice: light values in `@theme`
+  (the default) and dark overrides under `html[data-theme='dark']`. Use the
+  tokens (`bg`, `surface`, `fg`, `accent`, `--edge-*`, `--cta-*`) in components
+  instead of fixed colours so both themes keep working.
 - `src/sections/*` are the page sections. `src/App.tsx` stacks them; delete or
   reorder lines there to remove or move a section.
 - `src/styles.css` holds the design tokens (colours, radii, fonts, keyframes).

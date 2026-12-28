@@ -1,4 +1,5 @@
 import { LanguageProvider } from './i18n'
+import { ThemeProvider } from './theme'
 import { Cta } from './sections/Cta'
 import { Faq } from './sections/Faq'
 import { Features } from './sections/Features'
@@ -17,20 +18,22 @@ import { Testimonials } from './sections/Testimonials'
 export function App() {
   return (
     <LanguageProvider>
-      <Nav />
-      <main>
-        <Hero />
-        <LogoCloud />
-        <Features />
-        <Steps />
-        <Showcase />
-        <Metrics />
-        <Testimonials />
-        <Pricing />
-        <Faq />
-        <Cta />
-      </main>
-      <Footer />
+      <ThemeProvider>
+        <Nav />
+        <main>
+          <Hero />
+          <LogoCloud />
+          <Features />
+          <Steps />
+          <Showcase />
+          <Metrics />
+          <Testimonials />
+          <Pricing />
+          <Faq />
+          <Cta />
+        </main>
+        <Footer />
+      </ThemeProvider>
     </LanguageProvider>
   )
 }
