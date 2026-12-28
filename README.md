@@ -28,6 +28,13 @@ bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
 - `src/worker/index.ts` is the Cloudflare Worker. `/api/subscribe` receives the
   email form; connect it to your provider or a D1 table.
 
+## Deploy to GitHub Pages
+
+Every push to `main` runs `.github/workflows/deploy.yml`. It builds the static
+client with the repository name as base path and publishes `dist/client` to
+GitHub Pages. The `/api/subscribe` route only exists in the Cloudflare Worker
+build, so the demo form shows its error message on Pages.
+
 ## Deploy with Freebuff Sites
 
 `deploy.json` already points at the build output. After `bun run build`, deploy
