@@ -21,7 +21,7 @@ export function Hero() {
       <Container className="relative">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <motion.a
-            href="#"
+            href="#cta"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}

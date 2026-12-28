@@ -132,12 +132,12 @@ function BlocksVisual() {
   const { blocks } = useContent().features.visuals
   return (
     <div className="absolute inset-0 flex items-center justify-center p-6">
-      <div className="grid grid-cols-6 gap-3">
+      <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 sm:gap-3">
         {blocks.map((block, i) => (
           <div
             key={block.name}
             title={block.name}
-            className="depth relative grid size-13 place-items-center rounded-[16px] text-[17px] font-semibold animate-float"
+            className="depth relative grid size-11 place-items-center rounded-[16px] text-[15px] font-semibold animate-float sm:size-13 sm:text-[17px]"
             style={{
               animationDelay: `${(i % 6) * 0.4}s`,
               color: `hsl(${block.hue} ${block.sat}% 74%)`,

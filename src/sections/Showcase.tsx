@@ -50,7 +50,7 @@ export function Showcase() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="depth relative aspect-[16/10] overflow-hidden rounded-card bg-surface shadow-glow">
+            <div className="depth relative min-h-[440px] overflow-hidden rounded-card bg-surface shadow-glow sm:min-h-[460px] lg:min-h-[480px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}

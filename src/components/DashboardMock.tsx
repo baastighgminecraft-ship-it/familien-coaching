@@ -30,7 +30,7 @@ export function Monogram({ initials, hue, className }: { initials: string; hue: 
 export function DashboardMock() {
   const { brand, mock } = useContent()
   return (
-    <div className="depth relative flex aspect-[16/10] w-full overflow-hidden rounded-window bg-surface text-left shadow-glow sm:aspect-[16/9]">
+    <div className="depth relative flex min-h-[340px] w-full overflow-hidden rounded-window bg-surface text-left shadow-glow sm:min-h-[420px]">
       {/* Sidebar */}
       <aside className="hidden w-[200px] shrink-0 flex-col border-r border-line bg-bg/60 p-3 sm:flex">
         <div className="flex items-center gap-2 px-1.5 py-1">

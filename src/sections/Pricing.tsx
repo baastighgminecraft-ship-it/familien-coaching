@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { Check } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
@@ -13,22 +13,42 @@ export function Pricing() {
   const { pricing } = useContent()
   const { locale } = useI18n()
   const [inPerson, setInPerson] = useState(false)
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const periods = ['online', 'inPerson'] as const
+  function select(period: (typeof periods)[number], focus = false) {
+    setInPerson(period === 'inPerson')
+    if (focus) tabRefs.current[period]?.focus()
+  }
   return (
     <section id="pricing" className="scroll-mt-24 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow={pricing.eyebrow} title={pricing.title} description={pricing.description} />
 
         <Reveal className="mt-10 flex justify-center">
-          <div role="radiogroup" className="depth relative grid h-11 grid-cols-[auto_auto] rounded-control bg-surface p-1 text-[14px]">
-            {(['online', 'inPerson'] as const).map((period) => {
+          <div
+            role="radiogroup"
+            aria-label={pricing.periodLabel}
+            onKeyDown={(event) => {
+              if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key)) {
+                event.preventDefault()
+                select(inPerson ? 'online' : 'inPerson', true)
+              }
+            }}
+            className="depth relative grid h-11 grid-cols-[auto_auto] rounded-control bg-surface p-1 text-[14px]"
+          >
+            {periods.map((period) => {
               const selected = (period === 'inPerson') === inPerson
               return (
                 <button
                   key={period}
+                  ref={(el) => {
+                    tabRefs.current[period] = el
+                  }}
                   type="button"
                   role="radio"
                   aria-checked={selected}
-                  onClick={() => setInPerson(period === 'inPerson')}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => select(period)}
                   className={cx('relative z-10 flex items-center justify-center gap-2 rounded-[10px] px-5 transition-colors', selected ? 'text-fg' : 'text-muted hover:text-fg')}
                 >
                   {selected && (
@@ -67,7 +87,7 @@ export function Pricing() {
                     <span className="text-[44px] font-semibold leading-none tracking-[-0.03em] tabular-nums">{priceLabel}</span>
                     <span className="text-[14px] text-muted">{tier.unit}</span>
                   </div>
-                  <Button variant={tier.popular ? 'primary' : 'secondary'} className="mt-7 w-full">
+                  <Button href="#cta" variant={tier.popular ? 'primary' : 'secondary'} className="mt-7 w-full">
                     {tier.cta}
                   </Button>
                   <ul className="mt-7 flex flex-col gap-3 border-t border-line pt-7">
