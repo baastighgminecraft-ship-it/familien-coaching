@@ -44,7 +44,7 @@ export function Showcase() {
                       <span className="relative mt-1 block text-[14px] leading-relaxed text-muted">{tab.description}</span>
                     </button>
                   </li>
-                )}
+                )
               })}
             </ul>
           </Reveal>
