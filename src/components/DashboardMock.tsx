@@ -50,7 +50,7 @@ export function DashboardMock() {
               >
                 <Icon className="size-3.5" />
                 <span className="flex-1">{item.label}</span>
-                {item.count && <span className="rounded-[6px] bg-accent/20 px-1.5 text-[10px] text-accent">{item.count}</span>}
+                {item.count && <span className="rounded-[6px] bg-accent/15 px-1.5 text-[10px] text-accent">{item.count}</span>}
               </li>
             )
           })}

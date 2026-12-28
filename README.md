@@ -23,17 +23,17 @@ bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
   the flag switch in `src/sections/Nav.tsx` flips it. `src/theme.tsx` keeps the
   active colour mode (bright by default, stored under `familienband:theme`) and
   `src/components/ThemeToggle.tsx` flips it.
-- `src/styles.css` defines the colour tokens twice: light values in `@theme`
-  (the default) and dark overrides under `html[data-theme='dark']`. Use the
-  tokens (`bg`, `surface`, `fg`, `accent`, `--edge-*`, `--cta-*`) in components
-  instead of fixed colours so both themes keep working.
 - `src/sections/*` are the page sections. `src/App.tsx` stacks them; delete or
   reorder lines there to remove or move a section.
 - `src/styles.css` holds the design tokens (colours, radii, fonts, keyframes).
-  Everything rounded is a squircle via `corner-shape`; true circles use `.round`.
-  Bordered surfaces use the `depth` utility instead of a border: an inset edge
-  plus a top highlight, the same treatment as the Freebuff desktop app. The
-  element must be positioned; recolour the edge with `--depth-edge`.
+  Colour tokens are defined twice: light values in `@theme` (the default) and
+  dark overrides under `html[data-theme='dark']`; use the tokens (`bg`,
+  `surface`, `fg`, `accent`, `--edge-*`, `--cta-*`) in components instead of
+  fixed colours so both themes keep working. Everything rounded is a squircle
+  via `corner-shape`; true circles use `.round`. Bordered surfaces use the
+  `depth` utility instead of a border: an inset edge plus a top highlight, the
+  same treatment as the Freebuff desktop app. The element must be positioned;
+  recolour the edge with `--depth-edge`.
 - `src/worker/index.ts` is the Cloudflare Worker. `/api/subscribe` receives the
   email form; connect it to your provider or a D1 table.
 

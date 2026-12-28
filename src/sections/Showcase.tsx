@@ -50,7 +50,7 @@ export function Showcase() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="depth relative min-h-[440px] overflow-hidden rounded-card bg-surface shadow-glow sm:min-h-[460px] lg:min-h-[480px]">
+            <div className="depth relative overflow-hidden rounded-card bg-surface shadow-glow">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
@@ -58,7 +58,7 @@ export function Showcase() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.99 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 p-5 sm:p-7"
+                  className="relative flex min-h-[440px] flex-col p-5 sm:min-h-[460px] sm:p-7 lg:min-h-[480px]"
                 >
                   {active === 'inbox' && <InboxPanel />}
                   {active === 'board' && <BoardPanel />}
@@ -76,7 +76,7 @@ export function Showcase() {
 function InboxPanel() {
   const { inbox } = useContent().showcase.panels
   return (
-    <ul className="flex h-full flex-col gap-2">
+    <ul className="flex flex-1 flex-col gap-2">
       {inbox.map((item, i) => (
         <motion.li
           key={item.title}
@@ -100,7 +100,7 @@ function InboxPanel() {
 function BoardPanel() {
   const { columns } = useContent().showcase.panels.board
   return (
-    <div className="grid h-full grid-cols-2 gap-3 sm:grid-cols-4">
+    <div className="grid flex-1 grid-cols-2 content-start gap-3 sm:grid-cols-4">
       {columns.map((col, ci) => (
         <div key={col.title} className="flex min-w-0 flex-col gap-2">
           <div className="flex items-center justify-between px-1">
@@ -137,7 +137,7 @@ function ReportPanel() {
   const w = 600
   const h = 220
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-1 flex-col">
       <div className="flex items-center gap-5">
         {series.map((s) => (
           <span key={s.label} className="flex items-center gap-2 text-[12px] text-muted">

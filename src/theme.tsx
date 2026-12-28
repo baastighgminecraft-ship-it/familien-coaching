@@ -3,7 +3,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'familienband:theme'
-const THEME_COLOR: Record<Theme, string> = { light: '#fff8f2', dark: '#0b0908' }
 
 // Bright mode is the default. A stored choice from an earlier visit wins.
 function storedTheme(): Theme {
@@ -16,7 +15,6 @@ function storedTheme(): Theme {
 
 type ThemeContextValue = {
   theme: Theme
-  setTheme: (theme: Theme) => void
   toggleTheme: () => void
 }
 
@@ -25,25 +23,34 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(storedTheme)
 
-  const setTheme = useCallback((next: Theme) => {
-    setThemeState(next)
+  const toggleTheme = useCallback(() => {
+    setThemeState((current) => (current === 'light' ? 'dark' : 'light'))
+  }, [])
+
+  useEffect(() => {
+    const root = document.documentElement
+    root.dataset.theme = theme
+    // The CSS token holds the background colour, so theme-color stays in sync with the palette.
+    const background = getComputedStyle(root).getPropertyValue('--color-bg').trim()
+    if (background) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background)
     try {
-      window.localStorage.setItem(STORAGE_KEY, next)
+      window.localStorage.setItem(STORAGE_KEY, theme)
     } catch {
       // Storage can be blocked in private mode; switching still works.
     }
-  }, [])
-
-  const toggleTheme = useCallback(() => {
-    setTheme(theme === 'light' ? 'dark' : 'light')
-  }, [theme, setTheme])
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme])
   }, [theme])
 
-  const value = useMemo<ThemeContextValue>(() => ({ theme, setTheme, toggleTheme }), [theme, setTheme, toggleTheme])
+  // Keep other open tabs in step with this one.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY) return
+      setThemeState(event.newValue === 'dark' ? 'dark' : 'light')
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
+  const value = useMemo<ThemeContextValue>(() => ({ theme, toggleTheme }), [theme, toggleTheme])
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

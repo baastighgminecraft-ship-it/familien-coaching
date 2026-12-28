@@ -20,8 +20,8 @@
   --color-fg: #2b1a12;
   --color-muted: #6b5548;
   --color-faint: #7e695c;
-  --color-accent: #c2410c;
-  --color-accent-2: #b45309;
+  --color-accent: #b23a0b;
+  --color-accent-2: #a04706;
   --color-accent-3: #be123c;
 
   --radius-control: 14px;
@@ -97,11 +97,11 @@
   --aurora-2: radial-gradient(closest-side, rgb(255 99 132 / 0.22), transparent);
   --aurora-3: radial-gradient(closest-side, rgb(255 196 92 / 0.42), transparent);
   --grid-line: rgb(92 48 22 / 0.06);
-  --text-gradient: linear-gradient(100deg, #e0440c 0%, #f06a1a 45%, #d97706 100%);
+  --text-gradient: linear-gradient(100deg, #d9430a 0%, #e85512 45%, #cf6f04 100%);
   --focus-ring: rgb(194 65 12 / 0.75);
   --selection-bg: rgb(255 122 69 / 0.28);
   --selection-fg: #2b1a12;
-  --block-lightness: 38%;
+  --block-lightness: 30%;
   --logo-from: #f0661f;
   --logo-to: #d98a04;
   --noise-opacity: 0.03;
@@ -117,7 +117,7 @@ html[data-theme='dark'] {
   --color-line-strong: rgb(255 236 224 / 0.14);
   --color-fg: #f3ede8;
   --color-muted: #a89e97;
-  --color-faint: #746a64;
+  --color-faint: #8f837b;
   --color-accent: #ff7a45;
   --color-accent-2: #ffb547;
   --color-accent-3: #ff4d6d;
@@ -177,7 +177,6 @@ html[data-theme='dark'] {
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
   ::selection {
     background: var(--selection-bg);

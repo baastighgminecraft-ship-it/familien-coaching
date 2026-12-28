@@ -27,7 +27,11 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ className, nameClassName }: { className?: string; nameClassName?: string }) {
   const { brand } = useContent()
   return (
-    <a href="#" className={cx('inline-flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg', className)}>
+    <a
+      href="#"
+      aria-label={brand.name}
+      className={cx('inline-flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg', className)}
+    >
       <LogoMark />
       <span className={nameClassName}>{brand.name}</span>
     </a>
