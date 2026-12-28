@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import { content, type Content, type Locale } from './content'
 
-const STORAGE_KEY = 'saas-landing:locale'
+const STORAGE_KEY = 'familienband:locale'
 
 // German is the default. A stored choice from an earlier visit wins.
 function storedLocale(): Locale {

@@ -9,12 +9,12 @@ export const locales: Locale[] = ['de', 'en']
 export const localeNames: Record<Locale, string> = { de: 'Deutsch', en: 'English' }
 
 const brandName = 'Familienband'
+const coachName = 'Fatima'
 
 const en = {
   meta: {
-    title: `${brandName} — Family coaching for more ease in everyday life`,
-    description:
-      'Family coaching for parents, children and teenagers. Talk together again and understand each other – by video or phone. First call free.',
+    title: `${brandName} — Family coaching with ${coachName} for more ease in everyday life`,
+    description: `Family coaching with ${coachName} for parents, children and teenagers. Talk together again and understand each other – by video or phone. First call free.`,
   },
   brand: {
     name: brandName,
@@ -46,7 +46,7 @@ const en = {
     title: ['Talk together again', 'and truly understand'],
     highlight: 'understand',
     description:
-      'Family coaching for parents, children and teenagers. Together we find out what your family needs – with clear steps that hold up in everyday life. By video or phone.',
+      `I’m ${coachName}, a family coach for parents, children and teenagers. Together we find out what your family needs – with clear steps that hold up in everyday life. By video or phone.`,
     primary: { label: 'Book a free first call', href: '#cta' },
     secondary: { label: 'See how it works', href: '#how' },
     footnote: 'First call free and without obligation. By video or phone.',
@@ -107,6 +107,19 @@ const en = {
       },
     ],
   },
+  about: {
+    eyebrow: 'About me',
+    title: `I’m ${coachName}.`,
+    photoAlt: `Portrait of ${coachName}, family coach, smiling warmly in a patterned headscarf and a rust-colored sweater.`,
+    caption: `${coachName}, your family coach`,
+    paragraphs: [
+      `I’m ${coachName} – family coach, mother and founder of Familienband. For twelve years I have been helping families talk to each other again and understand each other better.`,
+      'I am a Muslim woman and wear a headscarf. Every family is welcome with me – without prejudice and with great respect for your own way of life.',
+      'My approach is simple: listen first, then find small steps together that really hold up in everyday life.',
+    ],
+    facts: ['Free first call', 'Evening slots available', 'By video or phone'],
+    cta: 'Book a free first call',
+  },
   showcase: {
     eyebrow: 'A look inside',
     title: 'Coaching that makes a visible difference',
@@ -115,7 +128,7 @@ const en = {
         key: 'first',
         title: 'First call',
         description: '20 minutes, free: we find out what is going on and whether I can help.',
-        alt: 'Video call: a family coach talks to a couple over a laptop.',
+        alt: `Video call: ${coachName} talks to a couple over a laptop.`,
         meta: 'Free · Video or phone',
       },
       {
@@ -197,7 +210,7 @@ const en = {
       {
         name: 'First call',
         price: 0,
-        description: 'Get to know me and describe what is going on.',
+        description: `Get to know ${coachName} and describe what is going on.`,
         cta: 'Request a call',
         unit: 'free and without obligation',
         features: [
@@ -273,7 +286,7 @@ const en = {
   },
   cta: {
     title: 'Give your family a calmer week',
-    description: 'Leave your email address and I will get back to you.',
+    description: `Leave your email address and ${coachName} will get back to you.`,
     placeholder: 'you@email.com',
     emailLabel: 'Email',
     button: 'Request a first call',
@@ -285,14 +298,49 @@ const en = {
     },
   },
   footer: {
-    blurb: 'Family coaching for more understanding and ease in everyday life.',
+    blurb: `Family coaching with ${coachName} for more understanding and ease in everyday life.`,
     columns: [
-      { title: 'Services', links: ['Family coaching', 'Parent coaching', 'Coaching for teenagers', 'Online sessions', 'Pricing'] },
-      { title: 'About', links: ['About me', 'Qualification', 'Approach', 'Press', 'Contact'] },
-      { title: 'Resources', links: ['Guides', 'Exercises', 'Checklists', 'Newsletter', 'FAQ'] },
-      { title: 'Legal', links: ['Imprint', 'Privacy', 'Terms', 'Cookies'] },
+      {
+        title: 'Services',
+        links: [
+          { label: 'Family coaching', href: '#features' },
+          { label: 'Parent coaching', href: '#features' },
+          { label: 'Coaching for teenagers', href: '#features' },
+          { label: 'Online sessions', href: '#insights' },
+          { label: 'Pricing', href: '#pricing' },
+        ],
+      },
+      {
+        title: 'About',
+        links: [
+          { label: 'About me', href: '#about' },
+          { label: 'Qualification', href: '#' },
+          { label: 'Approach', href: '#how' },
+          { label: 'Press', href: '#' },
+          { label: 'Contact', href: '#cta' },
+        ],
+      },
+      {
+        title: 'Resources',
+        links: [
+          { label: 'Guides', href: '#' },
+          { label: 'Exercises', href: '#' },
+          { label: 'Checklists', href: '#' },
+          { label: 'Newsletter', href: '#cta' },
+          { label: 'FAQ', href: '#faq' },
+        ],
+      },
+      {
+        title: 'Legal',
+        links: [
+          { label: 'Imprint', href: '#' },
+          { label: 'Privacy', href: '#' },
+          { label: 'Terms', href: '#' },
+          { label: 'Cookies', href: '#' },
+        ],
+      },
     ],
-    legal: `© ${new Date().getFullYear()} ${brandName}`,
+    legal: `© ${new Date().getFullYear()} ${brandName} · ${coachName}`,
   },
 }
 
@@ -300,9 +348,8 @@ export type Content = typeof en
 
 const de: Content = {
   meta: {
-    title: `${brandName} — Familiencoaching für mehr Leichtigkeit im Alltag`,
-    description:
-      'Familiencoaching für Eltern, Kinder und Jugendliche. Wieder miteinander reden und sich verstehen – per Video oder Telefon. Erstgespräch kostenlos.',
+    title: `${brandName} — Familiencoaching mit ${coachName} für mehr Leichtigkeit im Alltag`,
+    description: `Familiencoaching mit ${coachName} für Eltern, Kinder und Jugendliche. Wieder miteinander reden und sich verstehen – per Video oder Telefon. Erstgespräch kostenlos.`,
   },
   brand: {
     name: brandName,
@@ -334,7 +381,7 @@ const de: Content = {
     title: ['Wieder miteinander reden', 'und sich verstehen'],
     highlight: 'verstehen',
     description:
-      'Familiencoaching für Eltern, Kinder und Jugendliche. Gemeinsam finden wir heraus, was Ihre Familie braucht – mit klaren Schritten, die im Alltag halten. Per Video oder Telefon.',
+      `Ich bin ${coachName} und begleite als Familiencoach Eltern, Kinder und Jugendliche. Gemeinsam finden wir heraus, was Ihre Familie braucht – mit klaren Schritten, die im Alltag halten. Per Video oder Telefon.`,
     primary: { label: 'Kostenloses Erstgespräch', href: '#cta' },
     secondary: { label: 'So funktioniert’s', href: '#how' },
     footnote: 'Erstgespräch kostenlos und unverbindlich. Per Video oder Telefon.',
@@ -395,6 +442,19 @@ const de: Content = {
       },
     ],
   },
+  about: {
+    eyebrow: 'Über mich',
+    title: `Ich bin ${coachName}.`,
+    photoAlt: `Porträt von ${coachName}, Familiencoach, mit warmem Lächeln, gemustertem Kopftuch und rostrotem Pullover.`,
+    caption: `${coachName}, Ihre Familiencoach`,
+    paragraphs: [
+      `Ich bin ${coachName} – Familiencoach, Mutter und Gründerin von Familienband. Seit zwölf Jahren begleite ich Familien dabei, wieder miteinander zu reden und sich besser zu verstehen.`,
+      'Ich bin Muslimin und trage Kopftuch. Bei mir ist jede Familie willkommen – ohne Vorurteile und mit viel Respekt für Ihre eigene Lebenswirklichkeit.',
+      'Mein Ansatz ist einfach: erst zuhören, dann gemeinsam kleine Schritte finden, die im Alltag wirklich halten.',
+    ],
+    facts: ['Erstgespräch kostenlos', 'Termine auch abends', 'Per Video oder Telefon'],
+    cta: 'Kostenloses Erstgespräch',
+  },
   showcase: {
     eyebrow: 'Einblicke',
     title: 'So sieht Begleitung aus, die wirkt',
@@ -403,7 +463,7 @@ const de: Content = {
         key: 'first',
         title: 'Erstgespräch',
         description: '20 Minuten, kostenlos: Wir klären, worum es geht und ob ich Ihnen helfen kann.',
-        alt: 'Videoanruf: Eine Familiencoach spricht über den Laptop mit einem Elternpaar.',
+        alt: `Videoanruf: ${coachName} spricht über den Laptop mit einem Elternpaar.`,
         meta: 'Kostenlos · Video oder Telefon',
       },
       {
@@ -485,7 +545,7 @@ const de: Content = {
       {
         name: 'Erstgespräch',
         price: 0,
-        description: 'Lernen Sie mich kennen und schildern Sie Ihr Anliegen.',
+        description: `Lernen Sie ${coachName} kennen und schildern Sie Ihr Anliegen.`,
         cta: 'Termin anfragen',
         unit: 'kostenlos & unverbindlich',
         features: [
@@ -561,7 +621,7 @@ const de: Content = {
   },
   cta: {
     title: 'Geben Sie Ihrer Familie eine ruhigere Woche',
-    description: 'Hinterlassen Sie Ihre E-Mail-Adresse – ich melde mich bei Ihnen.',
+    description: `Hinterlassen Sie Ihre E-Mail-Adresse – ${coachName} meldet sich bei Ihnen.`,
     placeholder: 'ihre@email.de',
     emailLabel: 'E-Mail',
     button: 'Erstgespräch anfragen',
@@ -573,14 +633,49 @@ const de: Content = {
     },
   },
   footer: {
-    blurb: 'Familiencoaching für mehr Verständnis und Leichtigkeit im Alltag.',
+    blurb: `Familiencoaching mit ${coachName} für mehr Verständnis und Leichtigkeit im Alltag.`,
     columns: [
-      { title: 'Angebot', links: ['Familiencoaching', 'Elterncoaching', 'Coaching für Jugendliche', 'Online-Begleitung', 'Preise'] },
-      { title: 'Über mich', links: ['Über mich', 'Qualifikation', 'Arbeitsweise', 'Presse', 'Kontakt'] },
-      { title: 'Ressourcen', links: ['Ratgeber', 'Übungen', 'Checklisten', 'Newsletter', 'Häufige Fragen'] },
-      { title: 'Rechtliches', links: ['Impressum', 'Datenschutz', 'AGB', 'Cookies'] },
+      {
+        title: 'Angebot',
+        links: [
+          { label: 'Familiencoaching', href: '#features' },
+          { label: 'Elterncoaching', href: '#features' },
+          { label: 'Coaching für Jugendliche', href: '#features' },
+          { label: 'Online-Begleitung', href: '#insights' },
+          { label: 'Preise', href: '#pricing' },
+        ],
+      },
+      {
+        title: 'Über mich',
+        links: [
+          { label: 'Über mich', href: '#about' },
+          { label: 'Qualifikation', href: '#' },
+          { label: 'Arbeitsweise', href: '#how' },
+          { label: 'Presse', href: '#' },
+          { label: 'Kontakt', href: '#cta' },
+        ],
+      },
+      {
+        title: 'Ressourcen',
+        links: [
+          { label: 'Ratgeber', href: '#' },
+          { label: 'Übungen', href: '#' },
+          { label: 'Checklisten', href: '#' },
+          { label: 'Newsletter', href: '#cta' },
+          { label: 'Häufige Fragen', href: '#faq' },
+        ],
+      },
+      {
+        title: 'Rechtliches',
+        links: [
+          { label: 'Impressum', href: '#' },
+          { label: 'Datenschutz', href: '#' },
+          { label: 'AGB', href: '#' },
+          { label: 'Cookies', href: '#' },
+        ],
+      },
     ],
-    legal: `© ${new Date().getFullYear()} ${brandName}`,
+    legal: `© ${new Date().getFullYear()} ${brandName} · ${coachName}`,
   },
 }
 

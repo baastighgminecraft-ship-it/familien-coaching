@@ -1,5 +1,6 @@
 import { LanguageProvider } from './i18n'
 import { ThemeProvider } from './theme'
+import { About } from './sections/About'
 import { Cta } from './sections/Cta'
 import { Faq } from './sections/Faq'
 import { Features } from './sections/Features'
@@ -23,6 +24,7 @@ export function App() {
           <Hero />
           <Features />
           <Steps />
+          <About />
           <Showcase />
           <Metrics />
           <Testimonials />

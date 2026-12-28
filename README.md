@@ -1,8 +1,9 @@
 # Familienband – Familiencoaching
 
-A bright, warm animated marketing page for a family coaching practice: hero
-with a family photo and rating card, a services grid with photos, how it works,
-a tabbed look inside with photos, numbers, testimonials, pricing (all calls
+A bright, warm animated marketing page for the family coaching practice of
+Fatima: hero with a family photo and rating card, a services grid with photos,
+how it works, an "about me" block with a portrait of Fatima, a tabbed look
+inside with photos, numbers, testimonials, pricing (all calls
 by video or phone), FAQ, contact form and footer. Bright mode is the
 default; the sun/moon button in the header switches to dark mode and the
 choice is remembered. German is the default language, English is one click
@@ -13,7 +14,7 @@ away. Every section is its own component and all copy lives in one file.
 ```sh
 bun install
 bun run dev        # http://localhost:5173 (Vite + the Worker in workerd)
-bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
+bun run build      # dist/client (assets) + dist/familien_coaching/index.js (Worker)
 ```
 
 ## Edit it
@@ -25,10 +26,11 @@ bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
   `src/components/ThemeToggle.tsx` flips it.
 - `src/sections/*` are the page sections. `src/App.tsx` stacks them; delete or
   reorder lines there to remove or move a section.
-- `src/assets/photos/*` holds the photos for the hero, the services cards and
-  the "look inside" tabs. The components import them, so Vite adds the right
-  path and hash for every base path; replace a file to swap a photo. Alt text
-  and photo labels live in `src/content.ts`.
+- `src/assets/photos/*` holds the photos for the hero, the services cards, the
+  "about me" portrait of Fatima and the "look inside" tabs. The components
+  import them, so Vite adds the right path and hash for every base path;
+  replace a file to swap a photo. Alt text and photo labels live in
+  `src/content.ts`.
 - `src/styles.css` holds the design tokens (colours, radii, fonts, keyframes).
   Colour tokens are defined twice: light values in `@theme` (the default) and
   dark overrides under `html[data-theme='dark']`; use the tokens (`bg`,

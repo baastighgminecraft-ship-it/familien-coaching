@@ -17,9 +17,9 @@ export function Footer() {
               <p className="text-[13px] font-medium text-fg">{col.title}</p>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {col.links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="text-[14px] text-muted transition-colors hover:text-fg">
-                      {link}
+                  <li key={link.label}>
+                    <a href={link.href} className="text-[14px] text-muted transition-colors hover:text-fg">
+                      {link.label}
                     </a>
                   </li>
                 ))}
