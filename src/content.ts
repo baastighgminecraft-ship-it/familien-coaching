@@ -122,7 +122,7 @@ const en = {
     items: [
       {
         title: 'Free first call',
-        description: 'We listen, clarify what is going on and honestly check whether I can help.',
+        description: 'I listen, clarify what is going on and honestly check whether I can help.',
       },
       {
         title: 'Find new ways together',
@@ -182,7 +182,7 @@ const en = {
   metrics: [
     { value: 250, suffix: '+', label: 'Families coached' },
     { value: 4.9, decimals: 1, label: 'Average rating' },
-    { value: 96, suffix: '%', label: 'Would recommend us' },
+    { value: 96, suffix: '%', label: 'Would recommend' },
     { value: 12, label: 'Years of experience' },
   ],
   testimonials: {
@@ -231,7 +231,8 @@ const en = {
   pricing: {
     eyebrow: 'Pricing',
     title: 'Clear prices, no surprises',
-    description: 'The first call is free. After that you only pay for what you really use.',
+    description: 'The first call is free. After that you only book the sessions you need.',
+    periodLabel: 'Format: online or in person',
     inPersonNote: 'Home visit',
     periods: { online: 'Online', inPerson: 'In person' },
     popular: 'Popular',
@@ -314,7 +315,7 @@ const en = {
   },
   cta: {
     title: 'Give your family a calmer week',
-    description: 'Tell me briefly what is going on. I will get back to you.',
+    description: 'Leave your email address and I will get back to you.',
     placeholder: 'you@email.com',
     emailLabel: 'Email',
     button: 'Request a first call',
@@ -410,7 +411,7 @@ const de: Content = {
     title: ['Wieder miteinander reden', 'und sich verstehen'],
     highlight: 'verstehen',
     description:
-      'Familiencoaching für Eltern, Kinder und Jugendliche. Wir finden gemeinsam heraus, was Ihre Familie braucht – mit klaren Schritten, die im Alltag halten. Vor Ort und online.',
+      'Familiencoaching für Eltern, Kinder und Jugendliche. Gemeinsam finden wir heraus, was Ihre Familie braucht – mit klaren Schritten, die im Alltag halten. Vor Ort und online.',
     primary: { label: 'Kostenloses Erstgespräch', href: '#cta' },
     secondary: { label: 'So funktioniert’s', href: '#how' },
     footnote: 'Erstgespräch kostenlos und unverbindlich. Vor Ort und online.',
@@ -481,7 +482,7 @@ const de: Content = {
     items: [
       {
         title: 'Kostenloses Erstgespräch',
-        description: 'Wir hören zu, klären Ihr Anliegen und schauen ehrlich, ob ich Ihnen helfen kann.',
+        description: 'Ich höre zu, kläre Ihr Anliegen und schaue ehrlich, ob ich Ihnen helfen kann.',
       },
       {
         title: 'Gemeinsam neue Wege finden',
@@ -541,7 +542,7 @@ const de: Content = {
   metrics: [
     { value: 250, suffix: '+', label: 'Begleitete Familien' },
     { value: 4.9, decimals: 1, label: 'Durchschnittliche Bewertung' },
-    { value: 96, suffix: '%', label: 'Würden uns weiterempfehlen' },
+    { value: 96, suffix: '%', label: 'Würden mich weiterempfehlen' },
     { value: 12, label: 'Jahre Erfahrung' },
   ],
   testimonials: {
@@ -590,7 +591,8 @@ const de: Content = {
   pricing: {
     eyebrow: 'Preise',
     title: 'Klare Preise, keine Überraschungen',
-    description: 'Das Erstgespräch ist kostenlos. Danach zahlen Sie nur, was Sie wirklich nutzen.',
+    description: 'Das Erstgespräch ist kostenlos. Danach buchen Sie nur die Sitzungen, die Sie brauchen.',
+    periodLabel: 'Format: online oder vor Ort',
     inPersonNote: 'Hausbesuch',
     periods: { online: 'Online', inPerson: 'Vor Ort' },
     popular: 'Beliebt',
@@ -673,7 +675,7 @@ const de: Content = {
   },
   cta: {
     title: 'Geben Sie Ihrer Familie eine ruhigere Woche',
-    description: 'Schreiben Sie mir kurz, worum es geht. Ich melde mich bei Ihnen.',
+    description: 'Hinterlassen Sie Ihre E-Mail-Adresse – ich melde mich bei Ihnen.',
     placeholder: 'ihre@email.de',
     emailLabel: 'E-Mail',
     button: 'Erstgespräch anfragen',
